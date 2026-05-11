@@ -1,0 +1,16 @@
+{
+  "name": "mahal-moulaye",
+  "version": "1.0.0",
+  "description": "Boutique web Mahal Moulaye avec backend et espace admin protege.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "boutique",
+    "habits",
+    "mahal-moulaye"
+  ],
+  "author": "",
+  "license": "MIT"
+}

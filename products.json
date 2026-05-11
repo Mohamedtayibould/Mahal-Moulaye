@@ -1,0 +1,50 @@
+[
+  {
+    "id": "chemise-brodee",
+    "name": "Chemise brodee",
+    "category": "Homme",
+    "price": 350,
+    "promoPrice": 290,
+    "sizes": "M, L, XL",
+    "image": "https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=900&q=80",
+    "isPromo": true,
+    "isAvailable": true,
+    "createdAt": "2026-05-11T00:00:00.000Z"
+  },
+  {
+    "id": "robe-elegante",
+    "name": "Robe elegante",
+    "category": "Femme",
+    "price": 480,
+    "promoPrice": "",
+    "sizes": "S, M, L",
+    "image": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80",
+    "isPromo": false,
+    "isAvailable": true,
+    "createdAt": "2026-05-11T00:00:00.000Z"
+  },
+  {
+    "id": "veste-casual",
+    "name": "Veste casual",
+    "category": "Homme",
+    "price": 620,
+    "promoPrice": 540,
+    "sizes": "M, L",
+    "image": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=80",
+    "isPromo": true,
+    "isAvailable": true,
+    "createdAt": "2026-05-11T00:00:00.000Z"
+  },
+  {
+    "id": "ensemble-enfant",
+    "name": "Ensemble enfant",
+    "category": "Enfant",
+    "price": 260,
+    "promoPrice": "",
+    "sizes": "4 ans, 6 ans, 8 ans",
+    "image": "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=900&q=80",
+    "isPromo": false,
+    "isAvailable": true,
+    "createdAt": "2026-05-11T00:00:00.000Z"
+  }
+]

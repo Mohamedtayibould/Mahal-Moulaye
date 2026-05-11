@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mahal Moulaye | Boutique d'habits</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#boutique" aria-label="Accueil Mahal Moulaye">
+        <span class="brand-mark">MM</span>
+        <span>
+          <strong>Mahal Moulaye</strong>
+          <small>Boutique d'habits</small>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Navigation principale">
+        <a href="#boutique">Articles</a>
+        <a href="#contact">Contact</a>
+        <a href="#admin">Espace Moulaye</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-image" role="img" aria-label="Vetements plies dans une boutique"></div>
+        <div class="hero-content">
+          <p class="eyebrow">Nouvelle boutique en ligne</p>
+          <h1 id="hero-title">Mahal Moulaye</h1>
+          <p>
+            Consulte les habits disponibles, verifie les prix et commande
+            directement depuis l'application.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#boutique">Voir les articles</a>
+            <a class="button ghost" href="#contact">Contacter Moulaye</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="toolbar" aria-label="Filtres de la boutique">
+        <div>
+          <p class="section-kicker">Catalogue</p>
+          <h2>Articles disponibles</h2>
+        </div>
+        <div class="toolbar-controls">
+          <label class="search-field">
+            <span>Rechercher</span>
+            <input id="searchInput" type="search" placeholder="Boubou, chemise, robe..." />
+          </label>
+          <label class="select-field">
+            <span>Categorie</span>
+            <select id="categoryFilter"></select>
+          </label>
+          <label class="toggle-row">
+            <input id="promoOnly" type="checkbox" />
+            <span>Promos</span>
+          </label>
+        </div>
+      </section>
+
+      <section id="boutique" class="product-grid" aria-live="polite"></section>
+
+      <section id="contact" class="contact-band">
+        <div>
+          <p class="section-kicker">Besoin d'aide ?</p>
+          <h2>Contacte Moulaye</h2>
+          <p>
+            Pour poser une question, demander une taille ou confirmer une
+            livraison, envoie un message directement a la boutique.
+          </p>
+        </div>
+        <div class="contact-actions">
+          <a id="whatsappLink" class="button primary" href="#" target="_blank" rel="noreferrer">
+            WhatsApp
+          </a>
+          <a id="phoneLink" class="button secondary" href="#">Appeler</a>
+        </div>
+      </section>
+
+      <section id="admin" class="admin-section">
+        <div class="admin-header">
+          <div>
+            <p class="section-kicker">Gestion</p>
+            <h2>Espace Moulaye</h2>
+            <p>
+              Connecte-toi pour ajouter les articles, indiquer les promos et retirer les pieces deja vendues.
+            </p>
+          </div>
+          <button id="logoutAdmin" class="button danger" type="button" hidden>Deconnexion</button>
+        </div>
+
+        <div id="lockPanel" class="admin-lock">
+          <label>
+            Mot de passe Moulaye
+            <input id="passwordInput" type="password" autocomplete="current-password" placeholder="Mot de passe admin" />
+          </label>
+          <button id="unlockAdmin" class="button primary" type="button">Entrer</button>
+          <p id="adminMessage" role="status"></p>
+        </div>
+
+        <div id="adminPanel" class="admin-panel" hidden>
+          <form id="productForm" class="product-form">
+            <input type="hidden" id="productId" />
+            <label>
+              Nom de l'article
+              <input id="productName" type="text" placeholder="Chemise brodee" required />
+            </label>
+            <label>
+              Categorie
+              <input id="productCategory" type="text" placeholder="Homme, Femme, Enfant..." required />
+            </label>
+            <label>
+              Prix normal
+              <input id="productPrice" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="250" required />
+            </label>
+            <label>
+              Prix promo
+              <input id="promoPrice" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="200" />
+            </label>
+            <label>
+              Tailles
+              <input id="productSizes" type="text" placeholder="S, M, L, XL" />
+            </label>
+            <label>
+              Image
+              <input id="productImage" type="url" placeholder="Lien de l'image" />
+            </label>
+            <label class="checkbox-line">
+              <input id="isPromo" type="checkbox" />
+              <span>Article en promotion</span>
+            </label>
+            <label class="checkbox-line">
+              <input id="isAvailable" type="checkbox" checked />
+              <span>Disponible pour les clients</span>
+            </label>
+            <div class="form-actions">
+              <button class="button primary" type="submit">Enregistrer</button>
+              <button id="cancelEdit" class="button secondary" type="button">Annuler</button>
+            </div>
+          </form>
+
+          <div class="admin-list">
+            <h3>Stock actuel</h3>
+            <div id="adminProducts"></div>
+          </div>
+
+          <div class="admin-list orders-list">
+            <h3>Commandes recues</h3>
+            <div id="adminOrders"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="orderDialog" class="order-dialog">
+      <form id="orderForm" method="dialog">
+        <div class="dialog-header">
+          <div>
+            <p class="section-kicker">Commande</p>
+            <h2 id="orderTitle">Commander</h2>
+          </div>
+          <button id="closeOrder" class="icon-button" aria-label="Fermer" type="button">x</button>
+        </div>
+        <input type="hidden" id="orderProductId" />
+        <label>
+          Ton nom
+          <input id="customerName" type="text" required />
+        </label>
+        <label>
+          Telephone
+          <input id="customerPhone" type="tel" required />
+        </label>
+        <label>
+          Taille souhaitée
+          <input id="customerSize" type="text" placeholder="M, L, XL..." />
+        </label>
+        <label>
+          Message
+          <textarea id="customerMessage" rows="4" placeholder="Adresse, couleur, question..."></textarea>
+        </label>
+        <button class="button primary full" type="submit">Envoyer la commande</button>
+      </form>
+    </dialog>
+
+    <template id="emptyTemplate">
+      <div class="empty-state">
+        <h3>Aucun article disponible</h3>
+        <p>Essaie un autre filtre ou reviens bientot voir les nouveautes.</p>
+      </div>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
